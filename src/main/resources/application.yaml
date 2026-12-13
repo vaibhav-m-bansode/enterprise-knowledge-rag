@@ -69,6 +69,11 @@ app:
       max-num-chunks: 100000
       batch-size: 100
     retrieval:
-      top-k: 5
+      top-k: 8
       similarity-threshold: 0.35
+    vision:
+      enabled: false
+      min-text-chars-threshold: 50
+      dpi: 150
+      max-pages-per-document: 25
 
