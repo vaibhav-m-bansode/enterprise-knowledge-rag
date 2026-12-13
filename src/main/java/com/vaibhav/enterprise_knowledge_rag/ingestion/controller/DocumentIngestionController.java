@@ -1,6 +1,6 @@
 package com.vaibhav.enterprise_knowledge_rag.ingestion.controller;
 
-import com.vaibhav.enterprise_knowledge_rag.common.records.IngestionResult;
+import com.vaibhav.enterprise_knowledge_rag.ingestion.entity.IngestionResult;
 import com.vaibhav.enterprise_knowledge_rag.ingestion.service.DocumentIngestionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

@@ -1,6 +1,9 @@
 spring:
   application:
     name: enterprise-knowledge-rag
+  config:
+    import:
+      - classpath:increaseMaxSize.yaml
 
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:enterprise_rag}
@@ -63,7 +66,9 @@ app:
       chunk-size: 400
       min-chunk-size-chars: 100
       min-chunk-length-to-embed: 20
-      max-num-chunks: 5000
+      max-num-chunks: 100000
+      batch-size: 100
     retrieval:
       top-k: 5
-      similarity-threshold: 0.4
+      similarity-threshold: 0.35
+

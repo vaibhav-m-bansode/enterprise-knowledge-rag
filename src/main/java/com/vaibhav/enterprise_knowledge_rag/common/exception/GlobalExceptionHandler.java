@@ -7,6 +7,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.net.URI;
 import java.time.Instant;
@@ -46,7 +47,19 @@ public class GlobalExceptionHandler {
                 "An unexpected internal error occurred"
         );
         problem.setTitle("Internal Server Error");
-        problem.setType(URI.create("https://api.enterprise-rag.com/errors/internal"));
+        problem.setProperty("timestamp", Instant.now());
+        return problem;
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ProblemDetail MaxUploadSizeExceededException(MaxUploadSizeExceededException ex) {
+        log.error("Maximum upload size exceeded", ex);
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "Maximum upload size exceeded"
+        );
+        problem.setTitle("Maximum upload size exceeded");
         problem.setProperty("timestamp", Instant.now());
         return problem;
     }
